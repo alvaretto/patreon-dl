@@ -102,10 +102,12 @@ def build_ydl_opts(
     output_dir = output_dir.expanduser()
     output_dir.mkdir(parents=True, exist_ok=True)
 
+    # ``outtmpl`` ya lleva la ruta absoluta; no se pasa ``paths`` para evitar
+    # el warning "--paths is ignored since an absolute path is given in
+    # output template".
     opts: dict[str, Any] = {
         "cookiefile": str(config.expanded_cookies_path()),
         "outtmpl": str(output_dir / config.name_template),
-        "paths": {"home": str(output_dir), "temp": str(output_dir)},
         "restrictfilenames": False,
         "windowsfilenames": True,
         "noprogress": True,
